@@ -1,0 +1,196 @@
+openapi: 3.2.0
+info:
+    title: Sheep Management API
+    version: 1.0.0
+    summary: A modern CRUD and Streaming API for managing sheep.
+    description: This API handles the creation, retrieval, updating, and deletion of sheep records, along with a real-time tracking stream.
+servers:
+    - url: https://api.farm.example.com/v1
+      description: Production Farm Server
+
+tags:
+    - name: Livestock
+      kind: category
+      summary: General livestock management
+    - name: Sheep
+      parent: Livestock
+      summary: Operations specific to sheep
+      description: Standard CRUD operations and location tracking for sheep flocks.
+
+paths:
+    /sheep:
+        get:
+            tags:
+                - Sheep
+            summary: List all sheep
+            operationId: listSheep
+            responses:
+                "200":
+                    description: A list of sheep
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Sheep"
+        post:
+            tags:
+                - Sheep
+            summary: Add a new sheep
+            operationId: createSheep
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/SheepInput"
+            responses:
+                "201":
+                    description: Sheep successfully created
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Sheep"
+
+    /sheep/stream:
+        get:
+            tags:
+                - Sheep
+            summary: Stream real-time sheep movements
+            description: Connect to a server-sent events (SSE) stream for real-time location updates of the flock.
+            operationId: streamSheepMovements
+            responses:
+                "200":
+                    description: Real-time movement stream
+                    content:
+                        text/event-stream:
+                            # OpenAPI 3.2.0 Feature: itemSchema for streaming media types
+                            itemSchema:
+                                $ref: "#/components/schemas/SheepMovementEvent"
+
+    /sheep/{sheepId}:
+        parameters:
+            - name: sheepId
+              in: path
+              required: true
+              description: The unique identifier of the sheep
+              schema:
+                  type: string
+                  format: uuid
+        get:
+            tags:
+                - Sheep
+            summary: Get a specific sheep by ID
+            operationId: getSheep
+            responses:
+                "200":
+                    description: Sheep details
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Sheep"
+                            examples:
+                                fluffyExample:
+                                    $ref: "#/components/examples/FluffySheep"
+                "404":
+                    description: Sheep not found
+        put:
+            tags:
+                - Sheep
+            summary: Update a sheep's information
+            operationId: updateSheep
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/SheepInput"
+            responses:
+                "200":
+                    description: Sheep successfully updated
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Sheep"
+                "404":
+                    description: Sheep not found
+        delete:
+            tags:
+                - Sheep
+            summary: Delete a sheep
+            operationId: deleteSheep
+            responses:
+                "204":
+                    description: Sheep successfully deleted
+                "404":
+                    description: Sheep not found
+
+components:
+    schemas:
+        SheepInput:
+            type: object
+            required:
+                - name
+                - breed
+            properties:
+                name:
+                    type: string
+                breed:
+                    type: string
+                fleeceColor:
+                    type: string
+                weightKg:
+                    type: number
+                    format: float
+                isSheared:
+                    type: boolean
+
+        Sheep:
+            allOf:
+                - $ref: "#/components/schemas/SheepInput"
+                - type: object
+                  required:
+                      - id
+                      - createdAt
+                  properties:
+                      id:
+                          type: string
+                          format: uuid
+                      createdAt:
+                          type: string
+                          format: date-time
+
+        SheepMovementEvent:
+            type: object
+            required:
+                - sheepId
+                - timestamp
+                - coordinates
+            properties:
+                sheepId:
+                    type: string
+                    format: uuid
+                timestamp:
+                    type: string
+                    format: date-time
+                coordinates:
+                    type: object
+                    properties:
+                        lat:
+                            type: number
+                        lng:
+                            type: number
+
+    examples:
+        # OpenAPI 3.2.0 Feature: dataValue vs serializedValue distinction
+        FluffySheep:
+            summary: A standard fluffy sheep
+            dataValue:
+                id: "550e8400-e29b-41d4-a716-446655440000"
+                name: "Cloud"
+                breed: "Merino"
+                fleeceColor: "White"
+                weightKg: 85.5
+                isSheared: false
+                createdAt: "2026-06-01T08:30:00Z"
+            serializedValue: '{"id":"550e8400-e29b-41d4-a716-446655440000","name":"Cloud","breed":"Merino","fleeceColor":"White","weightKg":85.5,"isSheared":false,"createdAt":"2026-06-01T08:30:00Z"}'

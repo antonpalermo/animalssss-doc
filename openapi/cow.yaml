@@ -1,0 +1,150 @@
+openapi: 3.2.0
+info:
+    title: Cow Management API
+    version: 1.0.0
+    summary: A simple CRUD API for managing cows on a farm.
+    description: This API allows for the creation, retrieval, updating, and deletion of cow records.
+servers:
+    - url: https://api.farm.example.com/v1
+      description: Production Server
+
+# OpenAPI 3.2.0 Feature: Hierarchical Tags
+tags:
+    - name: Livestock
+      kind: category
+      summary: General livestock management operations
+    - name: Cows
+      parent: Livestock
+      summary: Operations specific to cows
+      description: All endpoints related to cow CRUD operations.
+
+paths:
+    /cows:
+        get:
+            tags:
+                - Cows
+            summary: List all cows
+            operationId: listCows
+            responses:
+                "200":
+                    description: A list of cows
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: "#/components/schemas/Cow"
+        post:
+            tags:
+                - Cows
+            summary: Add a new cow
+            operationId: createCow
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/CowInput"
+            responses:
+                "201":
+                    description: Cow successfully created
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Cow"
+
+    /cows/{cowId}:
+        parameters:
+            - name: cowId
+              in: path
+              required: true
+              description: The unique identifier of the cow
+              schema:
+                  type: string
+                  format: uuid
+        get:
+            tags:
+                - Cows
+            summary: Get a specific cow by ID
+            operationId: getCow
+            responses:
+                "200":
+                    description: Cow details
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Cow"
+                "404":
+                    description: Cow not found
+        put:
+            tags:
+                - Cows
+            summary: Update a cow's information
+            operationId: updateCow
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/CowInput"
+            responses:
+                "200":
+                    description: Cow successfully updated
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Cow"
+                "404":
+                    description: Cow not found
+        delete:
+            tags:
+                - Cows
+            summary: Delete a cow
+            operationId: deleteCow
+            responses:
+                "204":
+                    description: Cow successfully deleted
+                "404":
+                    description: Cow not found
+
+components:
+    schemas:
+        CowInput:
+            type: object
+            required:
+                - name
+                - breed
+            properties:
+                name:
+                    type: string
+                    example: Bessie
+                breed:
+                    type: string
+                    example: Holstein
+                age:
+                    type: integer
+                    example: 4
+                weightKg:
+                    type: number
+                    format: float
+                    example: 650.5
+                isMilking:
+                    type: boolean
+                    example: true
+
+        Cow:
+            allOf:
+                - $ref: "#/components/schemas/CowInput"
+                - type: object
+                  required:
+                      - id
+                      - createdAt
+                  properties:
+                      id:
+                          type: string
+                          format: uuid
+                          example: 123e4567-e89b-12d3-a456-426614174000
+                      createdAt:
+                          type: string
+                          format: date-time
+                          example: "2026-06-03T10:00:00Z"
