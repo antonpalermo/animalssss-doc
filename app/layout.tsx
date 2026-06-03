@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { RootProvider } from "fumadocs-ui/provider/next";
+
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -23,7 +25,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
+        <html lang="en" suppressHydrationWarning>
             <head>
                 <link
                     rel="icon"
@@ -32,9 +34,9 @@ export default function RootLayout({
                 ></link>
             </head>
             <body
-                className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+                className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
             >
-                {children}
+                <RootProvider>{children}</RootProvider>
             </body>
         </html>
     );

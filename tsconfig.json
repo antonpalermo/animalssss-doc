@@ -19,7 +19,8 @@
             }
         ],
         "paths": {
-            "@/*": ["./src/*"]
+            "@/*": ["./*"],
+            "collections/*": ["./.source/*"]
         },
         "types": ["./cloudflare-env.d.ts", "node"]
     },

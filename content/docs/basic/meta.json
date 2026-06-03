@@ -1,0 +1,6 @@
+{
+    "title": "Getting Started",
+    "description": "Get start quickly!",
+    "root": true,
+    "pages": ["---Introduction---", "index", "..."]
+}
