@@ -1,0 +1,6 @@
+{
+    "title": "Manage Sheeps",
+    "description": "Manage 🐑 details",
+    "root": true,
+    "pages": ["..."]
+}

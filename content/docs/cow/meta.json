@@ -1,0 +1,6 @@
+{
+    "title": "Manage Cows",
+    "description": "Manage 🐄 details",
+    "root": true,
+    "pages": ["..."]
+}

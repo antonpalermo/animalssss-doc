@@ -7,10 +7,6 @@ export const source = loader(
     {
         docs: docs.toFumadocsSource(),
         openapi: await openapi.staticSource({
-            baseDir: "openapi/mooo",
-            meta: {
-                folderStyle: "separator"
-            },
             groupBy: "tag"
         })
     },

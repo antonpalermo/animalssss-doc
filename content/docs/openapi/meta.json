@@ -1,6 +1,0 @@
-{
-    "title": "Cow Management",
-    "description": "Manage your cows",
-    "root": true,
-    "pages": ["---Introduction---", "index", "...mooo"]
-}

@@ -13,7 +13,7 @@ tags:
     - name: Livestock
       kind: category
       summary: General livestock management operations
-    - name: Cows
+    - name: Cow
       parent: Livestock
       summary: Operations specific to cows
       description: All endpoints related to cow CRUD operations.
@@ -22,7 +22,7 @@ paths:
     /cows:
         get:
             tags:
-                - Cows
+                - Cow
             summary: List all cows
             operationId: listCows
             responses:
@@ -36,7 +36,7 @@ paths:
                                     $ref: "#/components/schemas/Cow"
         post:
             tags:
-                - Cows
+                - Cow
             summary: Add a new cow
             operationId: createCow
             requestBody:
@@ -64,7 +64,7 @@ paths:
                   format: uuid
         get:
             tags:
-                - Cows
+                - Cow
             summary: Get a specific cow by ID
             operationId: getCow
             responses:
@@ -78,7 +78,7 @@ paths:
                     description: Cow not found
         put:
             tags:
-                - Cows
+                - Cow
             summary: Update a cow's information
             operationId: updateCow
             requestBody:
@@ -98,7 +98,7 @@ paths:
                     description: Cow not found
         delete:
             tags:
-                - Cows
+                - Cow
             summary: Delete a cow
             operationId: deleteCow
             responses:
