@@ -2,31 +2,32 @@ openapi: 3.2.0
 info:
     title: Sheep Management API
     version: 1.0.0
-    summary: A modern CRUD and Streaming API for managing sheep.
-    description: This API handles the creation, retrieval, updating, and deletion of sheep records, along with a real-time tracking stream.
+    summary: A simple CRUD API for managing sheeps on a farm.
+    description: This API allows for the creation, retrieval, updating, and deletion of sheep records.
 servers:
     - url: https://api.farm.example.com/v1
-      description: Production Farm Server
+      description: Production Server
 
+# OpenAPI 3.2.0 Feature: Hierarchical Tags
 tags:
     - name: Livestock
       kind: category
-      summary: General livestock management
+      summary: General livestock management operations
     - name: Sheep
       parent: Livestock
-      summary: Operations specific to sheep
-      description: Standard CRUD operations and location tracking for sheep flocks.
+      summary: Operations specific to sheeps
+      description: All endpoints related to sheep CRUD operations.
 
 paths:
-    /sheep:
+    /sheeps:
         get:
             tags:
                 - Sheep
-            summary: List all sheep
-            operationId: listSheep
+            summary: List all sheeps
+            operationId: listSheeps
             responses:
                 "200":
-                    description: A list of sheep
+                    description: A list of sheeps
                     content:
                         application/json:
                             schema:
@@ -52,23 +53,7 @@ paths:
                             schema:
                                 $ref: "#/components/schemas/Sheep"
 
-    /sheep/stream:
-        get:
-            tags:
-                - Sheep
-            summary: Stream real-time sheep movements
-            description: Connect to a server-sent events (SSE) stream for real-time location updates of the flock.
-            operationId: streamSheepMovements
-            responses:
-                "200":
-                    description: Real-time movement stream
-                    content:
-                        text/event-stream:
-                            # OpenAPI 3.2.0 Feature: itemSchema for streaming media types
-                            itemSchema:
-                                $ref: "#/components/schemas/SheepMovementEvent"
-
-    /sheep/{sheepId}:
+    /sheeps/{sheepId}:
         parameters:
             - name: sheepId
               in: path
@@ -89,9 +74,6 @@ paths:
                         application/json:
                             schema:
                                 $ref: "#/components/schemas/Sheep"
-                            examples:
-                                fluffyExample:
-                                    $ref: "#/components/examples/FluffySheep"
                 "404":
                     description: Sheep not found
         put:
@@ -135,15 +117,20 @@ components:
             properties:
                 name:
                     type: string
+                    example: Bessie
                 breed:
                     type: string
-                fleeceColor:
-                    type: string
+                    example: Holstein
+                age:
+                    type: integer
+                    example: 4
                 weightKg:
                     type: number
                     format: float
-                isSheared:
+                    example: 650.5
+                isMilking:
                     type: boolean
+                    example: true
 
         Sheep:
             allOf:
@@ -156,41 +143,8 @@ components:
                       id:
                           type: string
                           format: uuid
+                          example: 123e4567-e89b-12d3-a456-426614174000
                       createdAt:
                           type: string
                           format: date-time
-
-        SheepMovementEvent:
-            type: object
-            required:
-                - sheepId
-                - timestamp
-                - coordinates
-            properties:
-                sheepId:
-                    type: string
-                    format: uuid
-                timestamp:
-                    type: string
-                    format: date-time
-                coordinates:
-                    type: object
-                    properties:
-                        lat:
-                            type: number
-                        lng:
-                            type: number
-
-    examples:
-        # OpenAPI 3.2.0 Feature: dataValue vs serializedValue distinction
-        FluffySheep:
-            summary: A standard fluffy sheep
-            dataValue:
-                id: "550e8400-e29b-41d4-a716-446655440000"
-                name: "Cloud"
-                breed: "Merino"
-                fleeceColor: "White"
-                weightKg: 85.5
-                isSheared: false
-                createdAt: "2026-06-01T08:30:00Z"
-            serializedValue: '{"id":"550e8400-e29b-41d4-a716-446655440000","name":"Cloud","breed":"Merino","fleeceColor":"White","weightKg":85.5,"isSheared":false,"createdAt":"2026-06-01T08:30:00Z"}'
+                          example: "2026-06-03T10:00:00Z"
