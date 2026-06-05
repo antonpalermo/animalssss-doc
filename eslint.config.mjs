@@ -1,22 +1,17 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
-import prettier from "eslint-config-prettier/flat";
+import nextTs from "eslint-config-next/typescript";
 
 const eslintConfig = defineConfig([
     ...nextVitals,
-    prettier,
+    ...nextTs,
     // Override default ignores of eslint-config-next.
     globalIgnores([
         // Default ignores of eslint-config-next:
         ".next/**",
         "out/**",
         "build/**",
-        "next-env.d.ts",
-        ".open-next/**",
-        ".open-next.config.ts",
-        ".wrangler/**",
-        ".source/**",
-        "app/api/**"
+        "next-env.d.ts"
     ])
 ]);
 
