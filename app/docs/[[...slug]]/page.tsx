@@ -4,7 +4,7 @@ import {
     DocsDescription,
     DocsPage,
     DocsTitle
-} from "fumadocs-ui/layouts/docs/page";
+} from "@/layouts/docs/page";
 import { notFound } from "next/navigation";
 import { APIPage } from "@/components/api-page";
 import { getMDXComponents } from "@/components/mdx";
