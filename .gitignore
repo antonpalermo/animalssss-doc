@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+.dev.*
+
+# OpenNext
+.open-next
 
 # vercel
 .vercel
@@ -42,3 +46,6 @@ next-env.d.ts
 
 # Fumadocs
 .source
+
+# Wrangler
+.wrangler
